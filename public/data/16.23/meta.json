@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "patch": "16.23",
+ "dataDragonVersion": "16.23.1",
+ "retrieved": "2026-12-17",
+ "sources": [
+  {
+   "label": "Riot Data Dragon: champions",
+   "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion.json"
+  },
+  {
+   "label": "Riot Data Dragon: items",
+   "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/item.json"
+  },
+  {
+   "label": "CommunityDragon: item game files",
+   "url": "https://raw.communitydragon.org/16.23/game/items.cdtb.bin.json"
+  },
+  {
+   "label": "CommunityDragon: champion game files",
+   "url": "https://raw.communitydragon.org/16.23/game/data/characters/"
+  }
+ ],
+ "overrides": [
+  "Attack damage per level: Data Dragon lists 0, so the game files are used"
+ ]
+}

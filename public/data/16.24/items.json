@@ -1,0 +1,1358 @@
+[
+ {
+  "id": "6696",
+  "name": "Axiom Arc",
+  "cost": 2750,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "{bd69c87a}"
+  ],
+  "passiveNames": [
+   "Flux"
+  ]
+ },
+ {
+  "id": "1038",
+  "name": "B. F. Sword",
+  "cost": 1300,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "2520",
+  "name": "Bastionbreaker",
+  "cost": 3000,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "{f2405c8e}"
+  ],
+  "passiveNames": [
+   "Shaped Charge",
+   "Sabotage"
+  ]
+ },
+ {
+  "id": "3006",
+  "name": "Berserker's Greaves",
+  "cost": 1100,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.3,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/Boots",
+   "Items/ItemGroups/BootsWithoutActives"
+  ],
+  "passiveNames": []
+ },
+ {
+  "id": "3071",
+  "name": "Black Cleaver",
+  "cost": 3000,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{24adb712}",
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "passiveNames": [
+   "Carve",
+   "Fervor"
+  ]
+ },
+ {
+  "id": "3153",
+  "name": "Blade of The Ruined King",
+  "cost": 3200,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0.25,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {
+   "currentHealthOnHit": {
+    "ranged": 0.06,
+    "melee": 0.09
+   }
+  },
+  "groups": [
+   "{973182a1}"
+  ],
+  "passiveNames": [
+   "Mist's Edge",
+   "Clawing Shadows"
+  ]
+ },
+ {
+  "id": "3072",
+  "name": "Bloodthirster",
+  "cost": 3400,
+  "stats": {
+   "ad": 80,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{23adb57f}"
+  ],
+  "passiveNames": [
+   "Ichorshield"
+  ]
+ },
+ {
+  "id": "3133",
+  "name": "Caulfield's Warhammer",
+  "cost": 1050,
+  "stats": {
+   "ad": 20,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "6609",
+  "name": "Chempunk Chainsword",
+  "cost": 3000,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{b458712e}"
+  ],
+  "passiveNames": [
+   "Hackshorn"
+  ]
+ },
+ {
+  "id": "6333",
+  "name": "Death's Dance",
+  "cost": 3300,
+  "stats": {
+   "ad": 60,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{001c1988}"
+  ],
+  "passiveNames": [
+   "Ignore Pain",
+   "Defy",
+   "Ignore Pain's"
+  ]
+ },
+ {
+  "id": "2510",
+  "name": "Dusk and Dawn",
+  "cost": 3100,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.2,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{6c3d4b05}",
+   "{8b55a7b3}"
+  ],
+  "passiveNames": [
+   "Spellblade"
+  ]
+ },
+ {
+  "id": "6692",
+  "name": "Eclipse",
+  "cost": 2900,
+  "stats": {
+   "ad": 60,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{b969c22e}"
+  ],
+  "passiveNames": [
+   "Ever Rising Moon"
+  ]
+ },
+ {
+  "id": "3814",
+  "name": "Edge of Night",
+  "cost": 3000,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 15
+  },
+  "passives": {},
+  "groups": [
+   "{c6c2af47}",
+   "{3fcdbdac}"
+  ],
+  "passiveNames": [
+   "Annul"
+  ]
+ },
+ {
+  "id": "2517",
+  "name": "Endless Hunger",
+  "cost": 3100,
+  "stats": {
+   "ad": 65,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{653d4000}"
+  ],
+  "passiveNames": [
+   "Famine",
+   "Feast"
+  ]
+ },
+ {
+  "id": "3508",
+  "name": "Essence Reaver",
+  "cost": 3050,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{5ea32161}",
+   "{8b55a7b3}"
+  ],
+  "passiveNames": [
+   "Spellblade"
+  ]
+ },
+ {
+  "id": "3073",
+  "name": "Experimental Hexplate",
+  "cost": 3000,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0.2,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{22adb3ec}"
+  ],
+  "passiveNames": [
+   "Hexcharged",
+   "Overdrive"
+  ]
+ },
+ {
+  "id": "2512",
+  "name": "Fiendhunter Bolts",
+  "cost": 2650,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.45,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{6a3d47df}"
+  ],
+  "passiveNames": [
+   "Night Vigil",
+   "Opening Barrage"
+  ]
+ },
+ {
+  "id": "3026",
+  "name": "Guardian Angel",
+  "cost": 3200,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{2da0f94a}"
+  ],
+  "passiveNames": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "3124",
+  "name": "Guinsoo's Rageblade",
+  "cost": 3000,
+  "stats": {
+   "ad": 30,
+   "attackSpeed": 0.25,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{9a42d07b}"
+  ],
+  "passiveNames": [
+   "Wrath",
+   "Seething Strike"
+  ]
+ },
+ {
+  "id": "3172",
+  "name": "Gunmetal Greaves",
+  "cost": 1100,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.45,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{9e360ad4}",
+   "Items/ItemGroups/Boots"
+  ],
+  "passiveNames": []
+ },
+ {
+  "id": "3051",
+  "name": "Hearthbound Axe",
+  "cost": 1200,
+  "stats": {
+   "ad": 20,
+   "attackSpeed": 0.2,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "3155",
+  "name": "Hexdrinker",
+  "cost": 1300,
+  "stats": {
+   "ad": 25,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/LifelineItems"
+  ],
+  "passiveNames": [
+   "Lifeline"
+  ]
+ },
+ {
+  "id": "2523",
+  "name": "Hexoptics C44",
+  "cost": 2800,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{f1405afb}"
+  ],
+  "passiveNames": [
+   "Magnification",
+   "Arcane Aim"
+  ]
+ },
+ {
+  "id": "3146",
+  "name": "Hextech Gunblade",
+  "cost": 3000,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{9c33c917}"
+  ],
+  "passiveNames": [
+   "Lightning Bolt"
+  ]
+ },
+ {
+  "id": "6697",
+  "name": "Hubris",
+  "cost": 2800,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "{be69ca0d}"
+  ],
+  "passiveNames": [
+   "Eminence"
+  ]
+ },
+ {
+  "id": "3181",
+  "name": "Hullbreaker",
+  "cost": 3000,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{212a0d1a}"
+  ],
+  "passiveNames": [
+   "Skipper",
+   "Boarding Party"
+  ]
+ },
+ {
+  "id": "6673",
+  "name": "Immortal Shieldbow",
+  "cost": 3000,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/LifelineItems",
+   "{aa652d63}"
+  ],
+  "passiveNames": [
+   "Lifeline"
+  ]
+ },
+ {
+  "id": "3031",
+  "name": "Infinity Edge",
+  "cost": 3500,
+  "stats": {
+   "ad": 75,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0.3,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{aca3ffce}",
+   "{0321bdeb}"
+  ],
+  "passiveNames": []
+ },
+ {
+  "id": "6672",
+  "name": "Kraken Slayer",
+  "cost": 3000,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0.4,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{a9652bd0}"
+  ],
+  "passiveNames": [
+   "Bring It Down"
+  ]
+ },
+ {
+  "id": "3035",
+  "name": "Last Whisper",
+  "cost": 1450,
+  "stats": {
+   "ad": 20,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0.18,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "passiveNames": []
+ },
+ {
+  "id": "3036",
+  "name": "Lord Dominik's Regards",
+  "cost": 3300,
+  "stats": {
+   "ad": 35,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0.35,
+   "lethality": 0
+  },
+  "passives": {
+   "giantSlayer": {
+    "maxBonus": 0.15,
+    "atBonusHealth": 1500
+   }
+  },
+  "groups": [
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "passiveNames": [
+   "Giant Slayer"
+  ]
+ },
+ {
+  "id": "3004",
+  "name": "Manamune",
+  "cost": 2900,
+  "stats": {
+   "ad": 35,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/TearItems",
+   "{29affd88}"
+  ],
+  "passiveNames": [
+   "Awe",
+   "Manaflow"
+  ]
+ },
+ {
+  "id": "3156",
+  "name": "Maw of Malmortius",
+  "cost": 3100,
+  "stats": {
+   "ad": 60,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/LifelineItems"
+  ],
+  "passiveNames": [
+   "Lifeline"
+  ]
+ },
+ {
+  "id": "3139",
+  "name": "Mercurial Scimitar",
+  "cost": 3200,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/Quicksilver"
+  ],
+  "passiveNames": [
+   "Quicksilver"
+  ]
+ },
+ {
+  "id": "3033",
+  "name": "Mortal Reminder",
+  "cost": 3000,
+  "stats": {
+   "ad": 35,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0.3,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{aaa3fca8}",
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "passiveNames": [
+   "Grievous Wounds"
+  ]
+ },
+ {
+  "id": "3115",
+  "name": "Nashor's Tooth",
+  "cost": 2900,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.5,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{093b3073}"
+  ],
+  "passiveNames": [
+   "Icathian Bite"
+  ]
+ },
+ {
+  "id": "6675",
+  "name": "Navori Flickerblade",
+  "cost": 2650,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.4,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{b06536d5}"
+  ],
+  "passiveNames": [
+   "Transcendence"
+  ]
+ },
+ {
+  "id": "6670",
+  "name": "Noonquiver",
+  "cost": 1300,
+  "stats": {
+   "ad": 15,
+   "attackSpeed": 0,
+   "critChance": 0.2,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "2501",
+  "name": "Overlord's Bloodmail",
+  "cost": 3300,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{673b048f}"
+  ],
+  "passiveNames": [
+   "Tyranny",
+   "Retribution"
+  ]
+ },
+ {
+  "id": "3044",
+  "name": "Phage",
+  "cost": 1100,
+  "stats": {
+   "ad": 15,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": [
+   "Rage"
+  ]
+ },
+ {
+  "id": "3046",
+  "name": "Phantom Dancer",
+  "cost": 2650,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{2db003d4}"
+  ],
+  "passiveNames": [
+   "Spectral Waltz"
+  ]
+ },
+ {
+  "id": "6698",
+  "name": "Profane Hydra",
+  "cost": 2850,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/CleaveItems",
+   "{af69b270}"
+  ],
+  "passiveNames": [
+   "Cleave",
+   "Heretical Cleave"
+  ]
+ },
+ {
+  "id": "3094",
+  "name": "Rapid Firecannon",
+  "cost": 2650,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.35,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{ad94f6d7}"
+  ],
+  "passiveNames": [
+   "Sharpshooter"
+  ]
+ },
+ {
+  "id": "3074",
+  "name": "Ravenous Hydra",
+  "cost": 3300,
+  "stats": {
+   "ad": 65,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/CleaveItems",
+   "{21adb259}"
+  ],
+  "passiveNames": [
+   "Cleave",
+   "Ravenous Crescent"
+  ]
+ },
+ {
+  "id": "3085",
+  "name": "Runaan's Hurricane",
+  "cost": 2650,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.4,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{a092a3c9}",
+   "{78ac5965}"
+  ],
+  "passiveNames": [
+   "Wind's Fury"
+  ]
+ },
+ {
+  "id": "6695",
+  "name": "Serpent's Fang",
+  "cost": 2500,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 15
+  },
+  "passives": {},
+  "groups": [
+   "{bc69c6e7}"
+  ],
+  "passiveNames": [
+   "Shield Reaver"
+  ]
+ },
+ {
+  "id": "3134",
+  "name": "Serrated Dirk",
+  "cost": 1000,
+  "stats": {
+   "ad": 20,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 10
+  },
+  "passives": {},
+  "groups": [
+   "{1c3fcb8a}"
+  ],
+  "passiveNames": []
+ },
+ {
+  "id": "6694",
+  "name": "Serylda's Grudge",
+  "cost": 3000,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0.35,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "passiveNames": [
+   "Bitter Cold"
+  ]
+ },
+ {
+  "id": "3161",
+  "name": "Spear of Shojin",
+  "cost": 3100,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{0538eb90}"
+  ],
+  "passiveNames": [
+   "Dragonforce",
+   "Focused Will"
+  ]
+ },
+ {
+  "id": "3087",
+  "name": "Statikk Shiv",
+  "cost": 3000,
+  "stats": {
+   "ad": 45,
+   "attackSpeed": 0.3,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{9e92a0a3}"
+  ],
+  "passiveNames": [
+   "Electrospark",
+   "Electroshock"
+  ]
+ },
+ {
+  "id": "2019",
+  "name": "Steel Sigil",
+  "cost": 1100,
+  "stats": {
+   "ad": 15,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "3095",
+  "name": "Stormrazor",
+  "cost": 3200,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0.25,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{ac94f544}"
+  ],
+  "passiveNames": [
+   "Energized",
+   "Bolt"
+  ]
+ },
+ {
+  "id": "6631",
+  "name": "Stridebreaker",
+  "cost": 3300,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0.25,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{b45aafc5}",
+   "Items/ItemGroups/CleaveItems"
+  ],
+  "passiveNames": [
+   "Cleave",
+   "Breaking Shockwave"
+  ]
+ },
+ {
+  "id": "6610",
+  "name": "Sundered Sky",
+  "cost": 3100,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{a7561e20}"
+  ],
+  "passiveNames": [
+   "Lightshield Strike"
+  ]
+ },
+ {
+  "id": "3302",
+  "name": "Terminus",
+  "cost": 3000,
+  "stats": {
+   "ad": 30,
+   "attackSpeed": 0.35,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{370ee665}",
+   "Items/ItemGroups/LastWhisper",
+   "Items/ItemGroups/VoidPen"
+  ],
+  "passiveNames": [
+   "Shadow",
+   "Juxtaposition"
+  ]
+ },
+ {
+  "id": "2020",
+  "name": "The Brutalizer",
+  "cost": 1337,
+  "stats": {
+   "ad": 25,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 5
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "6676",
+  "name": "The Collector",
+  "cost": 3000,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0,
+   "critChance": 0.25,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 10
+  },
+  "passives": {
+   "execute": {
+    "threshold": 0.05
+   }
+  },
+  "groups": [
+   "{ad65321c}"
+  ],
+  "passiveNames": [
+   "Death",
+   "Taxes"
+  ]
+ },
+ {
+  "id": "3077",
+  "name": "Tiamat",
+  "cost": 1200,
+  "stats": {
+   "ad": 25,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/CleaveItems"
+  ],
+  "passiveNames": [
+   "Cleave",
+   "Crescent"
+  ]
+ },
+ {
+  "id": "3748",
+  "name": "Titanic Hydra",
+  "cost": 3300,
+  "stats": {
+   "ad": 40,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "Items/ItemGroups/CleaveItems",
+   "{88900bbf}"
+  ],
+  "passiveNames": [
+   "Cleave",
+   "Titanic Crescent"
+  ]
+ },
+ {
+  "id": "3078",
+  "name": "Trinity Force",
+  "cost": 3333,
+  "stats": {
+   "ad": 36,
+   "attackSpeed": 0.3,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{2dadc53d}",
+   "{8b55a7b3}"
+  ],
+  "passiveNames": [
+   "Spellblade",
+   "Quicken"
+  ]
+ },
+ {
+  "id": "2021",
+  "name": "Tunneler",
+  "cost": 1150,
+  "stats": {
+   "ad": 15,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ },
+ {
+  "id": "3179",
+  "name": "Umbral Glaive",
+  "cost": 2800,
+  "stats": {
+   "ad": 60,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "{993602f5}"
+  ],
+  "passiveNames": [
+   "Nightstalker",
+   "Blackout"
+  ]
+ },
+ {
+  "id": "6699",
+  "name": "Voltaic Cyclosword",
+  "cost": 3000,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 10
+  },
+  "passives": {},
+  "groups": [
+   "{b069b403}"
+  ],
+  "passiveNames": [
+   "Galvanize",
+   "Firmament"
+  ]
+ },
+ {
+  "id": "3091",
+  "name": "Wit's End",
+  "cost": 2800,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.5,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{a894eef8}"
+  ],
+  "passiveNames": [
+   "Fray"
+  ]
+ },
+ {
+  "id": "3142",
+  "name": "Youmuu's Ghostblade",
+  "cost": 2800,
+  "stats": {
+   "ad": 55,
+   "attackSpeed": 0,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 18
+  },
+  "passives": {},
+  "groups": [
+   "{9833c2cb}"
+  ],
+  "passiveNames": [
+   "Haunt",
+   "Wraith Step"
+  ]
+ },
+ {
+  "id": "3032",
+  "name": "Yun Tal Wildarrows",
+  "cost": 3000,
+  "stats": {
+   "ad": 50,
+   "attackSpeed": 0.45,
+   "critChance": 0,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [
+   "{aba3fe3b}"
+  ],
+  "passiveNames": [
+   "Practice Makes Lethal",
+   "Flurry"
+  ]
+ },
+ {
+  "id": "3086",
+  "name": "Zeal",
+  "cost": 1200,
+  "stats": {
+   "ad": 0,
+   "attackSpeed": 0.15,
+   "critChance": 0.15,
+   "critDamage": 0,
+   "armorPen": 0,
+   "lethality": 0
+  },
+  "passives": {},
+  "groups": [],
+  "passiveNames": []
+ }
+]
