@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { effectiveArmor, physicalMultiplier } from '../src/engine/armor';
-import { fight, MAX_ATTACKS } from '../src/engine/combat';
+import { fight, fightGroup, MAX_ATTACKS } from '../src/engine/combat';
 import type { FightInput } from '../src/engine/combat';
 import { breakEven, compare, duel, fightInput, heatmap, metricValue, rawPurchase, retarget, winners } from '../src/engine/compare';
-import { expectedCritMultiplier, hitDamage } from '../src/engine/damage';
+import { expectedCritMultiplier, hitDamage, trueHitDamage } from '../src/engine/damage';
 import { combine, purchaseConflict } from '../src/engine/items';
 import { attacksPerSecond, championAtLevel, growthUnits } from '../src/engine/stats';
-import { attacker, BOTRK, champion, IE, item, LDR, MORTAL, PD, rules, target } from './fixtures';
+import { attacker, BOTRK, champion, IE, item, KRAKEN, LDR, MORTAL, PD, rules, target } from './fixtures';
 
 const profile = (p = {}) => ({ ad: 100, critChance: 0, critMultiplier: 2, onHitCurrentHealth: 0, armorMultiplier: 1, bonusDamage: 0, ...p });
-const input = (p: Partial<FightInput> = {}): FightInput => ({ profile: profile(), attacksPerSecond: 1, maxHealth: 1000, executeBelow: 0, ...p });
+const input = (p: Partial<FightInput> = {}): FightInput => ({ profile: profile(), attacksPerSecond: 1, maxHealth: 1000, executeBelow: 0, nthAttacks: [], trueHit: null, flurry: null, bolts: null, ...p });
 
 describe('level growth', () => {
   it('gives 0 units at level 1 and 17 at level 18', () => {
@@ -113,6 +113,94 @@ describe('fight', () => {
   it('accounts for every point of health', () => {
     const r = fight(input({ maxHealth: 3333, profile: profile({ onHitCurrentHealth: 0.06, critChance: 0.5, armorMultiplier: 0.6 }) }));
     expect(r.hits.reduce((s, h) => s + h.damage.total, 0) - r.overkill).toBeCloseTo(3333, 6);
+  });
+});
+
+describe('Kraken Slayer', () => {
+  const nth = (level: number, ranged = true) => fightInput(attacker('Caitlyn', level), combine([KRAKEN], ranged), target('Jinx', 16), rules).nthAttacks[0].damage;
+  it('deals 150 up to level 8, then 5 more per level, and 80% of that when ranged', () => {
+    expect([1, 8, 9, 18].map((l) => nth(l, false))).toEqual([150, 150, 155, 200]);
+    expect(nth(18)).toBeCloseTo(160, 10);
+  });
+  it('lands on attacks 3, 6 and 9 and grows as health falls', () => {
+    const hits = fight(input({ nthAttacks: [{ every: 3, damage: 100, maxMultiplier: 1.75 }] })).hits.map((h) => Math.round(h.damage.nthAttack * 10) / 10);
+    // 800 health left before attack 3: 20% missing, so 100 x 1.15. Then 385 left before attack 6.
+    expect(hits.slice(0, 6)).toEqual([0, 0, 115, 0, 0, 146.1]);
+  });
+  it('is reduced by armor, raised by Giant Slayer and never crits', () => {
+    expect(hitDamage(profile({ critChance: 1, armorMultiplier: 0.5, bonusDamage: 0.1 }), 1000, 100)).toMatchObject({ nthAttack: 50, giantSlayer: 15, total: 165 });
+  });
+  it('shows the average per attack in charts but nothing on the first attack', () => {
+    const { options } = compare(attacker('Caitlyn', 18), { maxHealth: 2000, bonusHealth: 0, armor: 0 }, [KRAKEN], rules);
+    expect(options[0].hitAt[0].damage.nthAttack).toBeCloseTo(160 / 3, 10);
+    expect(options[0].firstHit.nthAttack).toBe(0);
+    expect(options[0].nthHit).toMatchObject({ every: 3, damage: 160 });
+  });
+});
+
+describe('Yun Tal', () => {
+  const flurry = { attacksPerSecond: 2, duration: 2, cooldown: 10, refund: 1 };
+  it('is faster while Flurry runs and restarts once attacks have cut the cooldown', () => {
+    const times = fight(input({ maxHealth: 2000, flurry })).hits.map((h) => h.time);
+    // Active until 2 s. Attacks 2 to 7 take 6 s off, so it is ready at 4 s, and attack 8 at 5 s restarts it.
+    expect(times.slice(0, 9)).toEqual([0, 0.5, 1, 1.5, 2, 3, 4, 5, 5.5]);
+  });
+  it('matches a plain fight when Flurry adds nothing', () => {
+    const plain = fight(input({ attacksPerSecond: 2 }));
+    const same = fight(input({ attacksPerSecond: 2, flurry }));
+    expect(same.timeToKill).toBeCloseTo(plain.timeToKill, 10);
+    expect(same.sustainedDps).toBeCloseTo(plain.sustainedDps, 10);
+  });
+  it('is fully stacked, and crits shorten the cooldown further', () => {
+    const yunTal = item('3032');
+    expect(yunTal.stats.critChance).toBe(0.25);
+    const build = fightInput(attacker('Caitlyn', 16), combine([yunTal, IE], true), target('Jinx', 16), rules);
+    expect(build.profile.critChance).toBe(0.5);
+    expect(build.flurry).toMatchObject({ duration: 6, cooldown: 30, refund: 1.5 });
+    expect(build.flurry!.attacksPerSecond).toBeGreaterThan(build.attacksPerSecond);
+  });
+});
+
+describe('several enemies and Hurricane', () => {
+  const bolts = { count: 2, adRatio: 0.6 };
+  it('matches the single fight with one enemy, with or without bolts', () => {
+    for (const p of [{}, { bolts }, { executeBelow: 0.05 }, { flurry: { attacksPerSecond: 2, duration: 2, cooldown: 10, refund: 1 } }]) {
+      const one = fight(input(p));
+      expect(fightGroup(input(p), 1)).toMatchObject({ timeToKill: one.timeToKill, sustainedDps: expect.closeTo(one.sustainedDps, 8) });
+    }
+  });
+  it('kills in turn without bolts, and wears the others down with them', () => {
+    // 100 a hit on 1000 health: 10 attacks each. With bolts the others lose 600 during the first 10 attacks, then
+    // the second needs 4 more while the third drops by 240 to 160, which takes 2: 16 attacks.
+    expect(fightGroup(input(), 3).timeToKill).toBe(29);
+    expect(fightGroup(input({ bolts }), 3).timeToKill).toBe(15);
+  });
+  it('carries crits and BotRK on bolts, but not Kraken or Vayne’s W', () => {
+    const time = (p: Partial<FightInput>) => fightGroup(input({ maxHealth: 5000, ...p }), 3).timeToKill;
+    const gain = (p: Partial<FightInput>) => time(p) / time({ ...p, bolts });
+    const none = gain({});
+    expect(gain({ profile: profile({ onHitCurrentHealth: 0.06 }) })).toBeGreaterThan(none);
+    expect(gain({ nthAttacks: [{ every: 3, damage: 200, maxMultiplier: 1 }] })).toBeLessThan(none);
+    expect(gain({ trueHit: { every: 3, share: 0.1, minimum: 100 } })).toBeLessThan(none);
+  });
+  it('cannot be bought by melee champions', () => {
+    const hurricane = item('3085');
+    expect(hurricane.passives.bolts).toEqual(bolts);
+    expect(combine([hurricane], false).bolts).toBeNull();
+    expect(compare(attacker('Jax', 10, [], false), target('Jinx', 10), [hurricane], rules).options[0].conflict).toMatch(/ranged/);
+  });
+});
+
+describe('true damage every third hit', () => {
+  const trueHit = { every: 3, share: 0.1, minimum: 100 };
+  it('uses maximum health, ignores armor and lands on attacks 3 and 6', () => {
+    const hits = fight(input({ maxHealth: 3000, profile: profile({ armorMultiplier: 0.5 }), trueHit })).hits;
+    expect(hits.slice(0, 6).map((h) => h.damage.trueDamage)).toEqual([0, 0, 300, 0, 0, 300]);
+    expect(hits[2].damage.total).toBe(350);
+  });
+  it('never drops below the minimum and is raised by Giant Slayer', () => {
+    expect(trueHitDamage(trueHit, 500, 3)).toBe(100);
+    expect(hitDamage(profile({ armorMultiplier: 0.5, bonusDamage: 0.1 }), 1000, 0, 100).total).toBeCloseTo(165, 10);
   });
 });
 

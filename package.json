@@ -1,5 +1,5 @@
 {
-  "name": "lol-item-comparator",
+  "name": "stop-losing-to-shopkeeper",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -23,6 +23,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@mdx-js/rollup": "^3.1.1",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

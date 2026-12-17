@@ -18,6 +18,8 @@ export interface Champion {
   attackRange: number;
   /** Total damage multiplier of a critical strike, e.g. 2 = 200%. */
   critMultiplier: number;
+  /** Vayne's W: true damage every nth hit, as a share of maximum health with a minimum. One entry per rank. */
+  trueDamageHit?: { every: number; share: number[]; minimum: number[] };
 }
 
 /** All percentages in item data are fractions: 0.35 = 35%. */
@@ -35,6 +37,15 @@ export interface ItemPassives {
   currentHealthOnHit?: { ranged: number; melee: number };
   /** Bonus damage rising linearly with target bonus health. */
   giantSlayer?: { maxBonus: number; atBonusHealth: number };
+  /**
+   * Physical damage on every nth attack, rising linearly with missing health up to `maxMultiplier`.
+   * `damage` gains `perLevel` at `fromLevel` and at every level after it.
+   */
+  nthAttack?: { every: number; damage: number; perLevel: number; fromLevel: number; ranged: number; maxMultiplier: number };
+  /** Yun Tal: attack speed for `duration` seconds on attacking. Attacks and crits take seconds off the cooldown. */
+  flurry?: { attackSpeed: number; duration: number; cooldown: number; perAttack: number; perCrit: number };
+  /** Hurricane: each attack also hits up to `count` other enemies for a share of attack damage. Ranged champions only. */
+  bolts?: { count: number; adRatio: number };
   /** Kills champions left below this fraction of maximum health. */
   execute?: { threshold: number };
 }
@@ -49,6 +60,8 @@ export interface Item {
   groups: string[];
   /** Passive names shown in the shop. Those not in `passives` are not simulated. */
   passiveNames: string[];
+  /** What ARAM: Mayhem changes. `passives` replaces the whole set. */
+  mayhem?: { passives?: ItemPassives; notSold?: true };
 }
 
 /** Mechanics that are in neither data source and have to be checked by a person. */

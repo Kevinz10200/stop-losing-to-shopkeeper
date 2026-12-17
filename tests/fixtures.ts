@@ -20,13 +20,14 @@ export const item = (id: string) => toPurchase(snap.items.find((i) => i.id === i
 export const LDR = item('3036');
 export const MORTAL = item('3033');
 export const BOTRK = item('3153');
+export const KRAKEN = item('6672');
 export const IE = item('3031');
 export const PD = item('3046');
 
 export function attacker(id: string, level: number, build = [IE], ranged = true): Attacker {
   const c = champion(id);
   const s = championAtLevel(c, level, rules);
-  return { ad: s.ad, baseAttackSpeed: c.attackSpeed, attackSpeedRatio: c.attackSpeedRatio, levelAttackSpeed: s.levelAttackSpeed, critMultiplier: c.critMultiplier, ranged, bonus: { ad: 0, attackSpeed: 0, critChance: 0 }, build };
+  return { level, ad: s.ad, baseAttackSpeed: c.attackSpeed, attackSpeedRatio: c.attackSpeedRatio, levelAttackSpeed: s.levelAttackSpeed, critMultiplier: c.critMultiplier, ranged, bonus: { ad: 0, attackSpeed: 0, critChance: 0 }, build, trueHit: null };
 }
 export function target(id: string, level: number, bonusHealth = 0, bonusArmor = 0): Target {
   const s = championAtLevel(champion(id), level, rules);

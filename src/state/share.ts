@@ -1,9 +1,10 @@
+import { forMode, MODES } from '../data/modes';
 import type { Snapshot } from '../data/schema';
 import { UNSUPPORTED_ATTACKERS } from '../data/support';
 import { RAW_KEY } from '../engine/compare';
 import { purchaseConflict, toPurchase } from '../engine/items';
 import { MAX_LEVEL } from '../engine/stats';
-import { CUSTOM, defaultScenario, MAX_BUILD, MAX_CANDIDATES } from '../scenarios/scenario';
+import { CUSTOM, DEFAULT_GOLD, defaultScenario, MAX_BUILD, MAX_CANDIDATES, MAX_NEARBY, ORDER_POOL } from '../scenarios/scenario';
 import type { OverrideField, Overrides, Scenario } from '../scenarios/scenario';
 
 export const LINK_VERSION = 1;
@@ -11,6 +12,7 @@ export const LINK_VERSION = 1;
 /** Allowed range of every number, for both typed and shared values. */
 export const LIMITS = {
   level: [1, MAX_LEVEL],
+  wRank: [0, 5],
   ad: [0, 5000],
   attackSpeed: [0, 10],
   baseAttackSpeed: [0.1, 5],
@@ -25,6 +27,9 @@ export const LIMITS = {
   bonusHealth: [-20_000, 1_000_000],
   armor: [0, 10_000],
   bonusArmor: [-1000, 10_000],
+  orderGold: [4000, 30_000],
+  nearby: [0, MAX_NEARBY],
+  enemies: [1, MAX_NEARBY + 1],
 } as const satisfies Record<string, readonly [number, number]>;
 
 const OVERRIDE_FIELDS: OverrideField[] = ['ad', 'attackSpeed', 'critChance', 'critDamage', 'armorPen', 'lethality', 'onHit', 'giantSlayer', 'cost'];
@@ -35,6 +40,7 @@ export function encode(s: Scenario): URLSearchParams {
   const p = new URLSearchParams({
     v: String(LINK_VERSION),
     p: s.patch,
+    mo: s.mode,
     a: a.id,
     al: String(a.level),
     ar: a.range,
@@ -43,14 +49,22 @@ export function encode(s: Scenario): URLSearchParams {
     t: t.id,
     tl: String(t.level),
     tb: [t.bonusHealth, t.bonusArmor].map(fmt).join('_'),
+    n: String(s.nearby),
     c: s.candidates.join('.'),
     r: [s.raw.ad, s.raw.attackSpeed, s.raw.critChance, s.raw.cost].map(fmt).join('_'),
     g: s.goldMode,
     m: s.metric,
     h: s.pair.join('.'),
   });
+  if (a.wRank !== null) p.set('aw', String(a.wRank));
   if (a.id === CUSTOM) p.set('ac', [a.custom.ad, a.custom.attackSpeed].map(fmt).join('_'));
   if (t.id === CUSTOM) p.set('tc', [t.custom.health, t.custom.armor].map(fmt).join('_'));
+  const plain = defaultScenario(s.patch, s.mode).order;
+  if (s.order.targets !== plain.targets) p.set('bt', s.order.targets);
+  if (s.order.goal !== plain.goal) p.set('bg', s.order.goal);
+  if (s.order.enemies !== plain.enemies) p.set('be', String(s.order.enemies));
+  if (s.order.gold !== plain.gold) p.set('bn', s.order.gold === null ? 'any' : String(s.order.gold));
+  if (s.order.without.length) p.set('bx', s.order.without.join('.'));
   const o = Object.entries(s.overrides)
     .flatMap(([id, fields]) => Object.entries(fields).map(([k, v]) => `${id}-${k}-${fmt(v)}`))
     .join('_');
@@ -59,13 +73,19 @@ export function encode(s: Scenario): URLSearchParams {
 }
 
 /** Rebuilds a scenario from a link. Anything unusable falls back to the default and is reported. */
-export function decode(p: URLSearchParams, snap: Snapshot): { scenario: Scenario; warnings: string[] } {
-  const d = defaultScenario(snap.meta.patch);
+export function decode(p: URLSearchParams, stored: Snapshot): { scenario: Scenario; warnings: string[] } {
+  let d = defaultScenario(stored.meta.patch);
   const warnings: string[] = [];
   if ([...p.keys()].length === 0) return { scenario: d, warnings };
   if (p.get('v') !== String(LINK_VERSION)) {
     return { scenario: d, warnings: [`This link uses format "${p.get('v') ?? 'none'}", which this version cannot read. Showing the default comparison.`] };
   }
+  // Links without a mode are from before Mayhem had its own values.
+  const wantedMode = p.get('mo') ?? 'rift';
+  const mode = MODES.find((m) => m === wantedMode) ?? d.mode;
+  if (mode !== wantedMode) warnings.push(`"${wantedMode.slice(0, 20)}" is not a known mode, using ARAM: Mayhem`);
+  d = defaultScenario(stored.meta.patch, mode);
+  const snap = forMode(stored, mode);
   const number = (raw: string | undefined, limit: readonly [number, number], fallback: number, what: string): number => {
     if (raw === undefined) return fallback;
     const n = raw.trim() === '' ? NaN : Number(raw);
@@ -96,7 +116,7 @@ export function decode(p: URLSearchParams, snap: Snapshot): { scenario: Scenario
     if (v === null) return fallback;
     const ids = [...new Set(v.split('.').filter(Boolean))];
     const known = ids.filter((id) => (allowRaw && id === RAW_KEY) || snap.items.some((i) => i.id === id));
-    if (known.length < ids.length) warnings.push(`${ids.length - known.length} item(s) in the link are not in patch ${snap.meta.patch}`);
+    if (known.length < ids.length) warnings.push(`${ids.length - known.length} item(s) in the link are not sold in this mode on patch ${snap.meta.patch}`);
     return known.slice(0, max);
   };
 
@@ -126,10 +146,12 @@ export function decode(p: URLSearchParams, snap: Snapshot): { scenario: Scenario
   const pair = items('h', d.pair, 2, true);
   const scenario: Scenario = {
     patch: snap.meta.patch,
+    mode,
     attacker: {
       id: champion('a', d.attacker.id, true),
       level: Math.round(number(p.get('al') ?? undefined, LIMITS.level, d.attacker.level, 'Attacker level')),
       range: choice('ar', ['auto', 'ranged', 'melee'], 'auto'),
+      wRank: p.has('aw') ? Math.round(number(p.get('aw')!, LIMITS.wRank, 0, 'W rank')) : null,
       build,
       extra: {
         ad: number(xAd, LIMITS.ad, 0, 'Extra attack damage'),
@@ -151,6 +173,7 @@ export function decode(p: URLSearchParams, snap: Snapshot): { scenario: Scenario
         armor: number(cAr, LIMITS.armor, d.target.custom.armor, 'Custom armor'),
       },
     },
+    nearby: Math.round(number(p.get('n') ?? undefined, LIMITS.nearby, d.nearby, 'Nearby enemies')),
     candidates: candidates.length ? candidates : d.candidates,
     raw: {
       ad: number(rAd, LIMITS.ad, d.raw.ad, 'Raw attack damage'),
@@ -162,6 +185,14 @@ export function decode(p: URLSearchParams, snap: Snapshot): { scenario: Scenario
     goldMode: choice('g', ['slot', 'gold'], 'slot'),
     metric: choice('m', ['ttk', 'dps', 'hit'], 'ttk'),
     pair: pair.length === 2 ? [pair[0], pair[1]] : d.pair,
+    order: {
+      targets: choice('bt', ['mix', 'mine'], d.order.targets),
+      goal: choice('bg', ['stage', 'total'], d.order.goal),
+      enemies: Math.round(number(p.get('be') ?? undefined, LIMITS.enemies, d.order.enemies, 'Enemies in range')),
+      gold: p.get('bn') === 'any' ? null : p.has('bn') ? Math.round(number(p.get('bn')!, LIMITS.orderGold, DEFAULT_GOLD, 'Gold after boots')) : d.order.gold,
+      // At least one item has to stay.
+      without: items('bx', [], ORDER_POOL.length, false).filter((id) => ORDER_POOL.includes(id)).slice(0, ORDER_POOL.length - 1),
+    },
   };
   return { scenario, warnings };
 }

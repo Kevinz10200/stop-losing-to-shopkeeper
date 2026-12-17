@@ -2,6 +2,8 @@ import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DASHES } from './format';
 import type { Look } from './format';
+import { StatIcon } from './StatIcon';
+import type { StatKind } from './StatIcon';
 
 interface NumberFieldProps {
   label: string;
@@ -12,10 +14,13 @@ interface NumberFieldProps {
   percent?: boolean;
   step?: number;
   digits?: number;
+  icon?: StatKind;
+  /** Puts the icon in the field instead of showing the label. The label stays as the accessible name and tooltip. */
+  iconOnly?: boolean;
 }
 
 /** Keeps half-typed text locally and only reports valid numbers. */
-export function NumberField({ label, value, limits, onChange, percent, step = 1, digits = 1 }: NumberFieldProps) {
+export function NumberField({ label, value, limits, onChange, percent, step = 1, digits = 1, icon, iconOnly }: NumberFieldProps) {
   const id = useId();
   const scale = percent ? 100 : 1;
   const shown = String(Number((value * scale).toFixed(digits)));
@@ -26,8 +31,9 @@ export function NumberField({ label, value, limits, onChange, percent, step = 1,
   const bad = draft !== null && !ok(parse(draft));
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <span className="input">
+      <label htmlFor={id} className={iconOnly ? 'hidden' : undefined}>{icon && !iconOnly && <StatIcon kind={icon} />}{label}</label>
+      <span className={`input${iconOnly ? ' icon-only' : ''}`} title={iconOnly ? label : undefined}>
+        {icon && iconOnly && <StatIcon kind={icon} />}
         <input
           id={id}
           type="number"
@@ -45,7 +51,7 @@ export function NumberField({ label, value, limits, onChange, percent, step = 1,
           }}
           onBlur={() => setDraft(null)}
         />
-        {percent && <span aria-hidden="true">%</span>}
+        {percent && <span className="unit" aria-hidden="true">%</span>}
       </span>
       {bad && <small id={`${id}-error`} className="error">Enter {min * scale} to {(max * scale).toLocaleString('en-US')}</small>}
     </div>

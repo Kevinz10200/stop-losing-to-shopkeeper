@@ -54,7 +54,10 @@
   "passiveNames": [
    "Shaped Charge",
    "Sabotage"
-  ]
+  ],
+  "mayhem": {
+   "notSold": true
+  }
  },
  {
   "id": "3006",
@@ -365,7 +368,10 @@
   ],
   "passiveNames": [
    "Rebirth"
-  ]
+  ],
+  "mayhem": {
+   "notSold": true
+  }
  },
  {
   "id": "3124",
@@ -405,7 +411,10 @@
    "{9e360ad4}",
    "Items/ItemGroups/Boots"
   ],
-  "passiveNames": []
+  "passiveNames": [],
+  "mayhem": {
+   "notSold": true
+  }
  },
  {
   "id": "3051",
@@ -502,7 +511,10 @@
   ],
   "passiveNames": [
    "Eminence"
-  ]
+  ],
+  "mayhem": {
+   "notSold": true
+  }
  },
  {
   "id": "3181",
@@ -577,13 +589,34 @@
    "armorPen": 0,
    "lethality": 0
   },
-  "passives": {},
+  "passives": {
+   "nthAttack": {
+    "every": 3,
+    "damage": 150,
+    "perLevel": 5,
+    "fromLevel": 9,
+    "ranged": 0.8,
+    "maxMultiplier": 1.75
+   }
+  },
   "groups": [
    "{a9652bd0}"
   ],
   "passiveNames": [
    "Bring It Down"
-  ]
+  ],
+  "mayhem": {
+   "passives": {
+    "nthAttack": {
+     "every": 3,
+     "damage": 150,
+     "perLevel": 5,
+     "fromLevel": 9,
+     "ranged": 1,
+     "maxMultiplier": 1.75
+    }
+   }
+  }
  },
  {
   "id": "3035",
@@ -902,7 +935,12 @@
    "armorPen": 0,
    "lethality": 0
   },
-  "passives": {},
+  "passives": {
+   "bolts": {
+    "count": 2,
+    "adRatio": 0.6
+   }
+  },
   "groups": [
    "{a092a3c9}",
    "{78ac5965}"
@@ -1325,12 +1363,20 @@
   "stats": {
    "ad": 50,
    "attackSpeed": 0.45,
-   "critChance": 0,
+   "critChance": 0.25,
    "critDamage": 0,
    "armorPen": 0,
    "lethality": 0
   },
-  "passives": {},
+  "passives": {
+   "flurry": {
+    "attackSpeed": 0.3,
+    "duration": 6,
+    "cooldown": 30,
+    "perAttack": 1,
+    "perCrit": 2
+   }
+  },
   "groups": [
    "{aba3fe3b}"
   ],

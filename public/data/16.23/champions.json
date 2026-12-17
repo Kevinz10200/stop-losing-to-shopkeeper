@@ -2202,7 +2202,24 @@
   "attackSpeedRatio": 0.67,
   "attackSpeedPerLevel": 2.8,
   "attackRange": 550,
-  "critMultiplier": 2
+  "critMultiplier": 2,
+  "trueDamageHit": {
+   "every": 3,
+   "share": [
+    0.04,
+    0.055,
+    0.07,
+    0.085,
+    0.1
+   ],
+   "minimum": [
+    40,
+    55,
+    70,
+    85,
+    100
+   ]
+  }
  },
  {
   "id": "Veigar",

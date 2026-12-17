@@ -1,14 +1,15 @@
 import type { Rules } from '../data/schema';
 import { effectiveArmor, physicalMultiplier } from './armor';
-import { fight } from './combat';
-import type { FightInput, FightResult } from './combat';
-import { hitDamage } from './damage';
-import type { HitDamage } from './damage';
-import { combine, NO_STATS, purchaseConflict } from './items';
+import { fight, fightGroup } from './combat';
+import type { FightInput, FightResult, GroupResult } from './combat';
+import { hitDamage, nthAttackDamage, trueHitDamage } from './damage';
+import type { HitDamage, TrueHit } from './damage';
+import { cannotBuy, combine, NO_STATS, purchaseConflict } from './items';
 import type { Loadout, Purchase } from './items';
 import { attacksPerSecond } from './stats';
 
 export interface Attacker {
+  level: number;
   /** Base plus level growth, before items. */
   ad: number;
   baseAttackSpeed: number;
@@ -18,6 +19,7 @@ export interface Attacker {
   ranged: boolean;
   bonus: { ad: number; attackSpeed: number; critChance: number };
   build: Purchase[];
+  trueHit: TrueHit | null;
 }
 
 export interface Target {
@@ -47,9 +49,14 @@ export interface Outcome {
   /** Share of physical damage the target's armor blocks, 0..1. */
   damageReduction: number;
   giantSlayerBonus: number;
-  /** Damage of one attack with the target at each share of maximum health. */
+  firstHit: HitDamage;
+  /** Damage of every nth attack on a target at full health, after armor. Null without such a passive. */
+  nthHit: { every: number; damage: number } | null;
+  /** Average attack with the target at each share of maximum health. Every-nth-attack damage is spread evenly. */
   hitAt: { share: number; damage: HitDamage }[];
   fight: FightResult;
+  /** Killing the target and the other enemies near it. Null when it stands alone. */
+  group: GroupResult | null;
   input: FightInput;
   dpsGain: number;
   dpsGainPerThousandGold: number;
@@ -60,19 +67,26 @@ const SHARES = [1, 0.75, 0.5, 0.25, 0.1];
 export function fightInput(attacker: Attacker, loadout: Loadout, target: Target, rules: Rules): FightInput & { effectiveArmor: number } {
   const armor = effectiveArmor(target.armor, { percentPen: loadout.percentPen, flatPen: loadout.lethality * rules.penetrationPerLethality });
   const bonusDamage = loadout.giantSlayer.reduce((sum, g) => sum + g.maxBonus * Math.min(1, Math.max(0, target.bonusHealth) / g.atBonusHealth), 0);
+  const speed = (extra: number) => attacksPerSecond(attacker.baseAttackSpeed, attacker.attackSpeedRatio, attacker.levelAttackSpeed + attacker.bonus.attackSpeed + loadout.attackSpeed + extra, rules.attackSpeedCap);
+  const critChance = attacker.bonus.critChance + loadout.critChance;
+  const f = loadout.flurry;
   return {
     effectiveArmor: armor,
     profile: {
       ad: attacker.ad + attacker.bonus.ad + loadout.ad,
-      critChance: attacker.bonus.critChance + loadout.critChance,
+      critChance,
       critMultiplier: attacker.critMultiplier + loadout.critDamage,
       onHitCurrentHealth: loadout.onHitCurrentHealth,
       armorMultiplier: physicalMultiplier(armor),
       bonusDamage,
     },
-    attacksPerSecond: attacksPerSecond(attacker.baseAttackSpeed, attacker.attackSpeedRatio, attacker.levelAttackSpeed + attacker.bonus.attackSpeed + loadout.attackSpeed, rules.attackSpeedCap),
+    attacksPerSecond: speed(0),
     maxHealth: target.maxHealth,
     executeBelow: loadout.executeBelow,
+    trueHit: attacker.trueHit,
+    bolts: loadout.bolts,
+    flurry: f && { attacksPerSecond: speed(f.attackSpeed), duration: f.duration, cooldown: f.cooldown, refund: f.perAttack + (f.perCrit - f.perAttack) * Math.min(1, Math.max(0, critChance)) },
+    nthAttacks: loadout.nthAttacks.map((x) => ({ every: x.every, damage: (x.damage + x.perLevel * Math.max(0, attacker.level - x.fromLevel + 1)) * x.ranged, maxMultiplier: x.maxMultiplier })),
   };
 }
 
@@ -86,7 +100,7 @@ export function applyGoldMode(candidates: Purchase[], build: Purchase[], mode: G
   });
 }
 
-export function compare(attacker: Attacker, target: Target, candidates: Purchase[], rules: Rules, mode: GoldMode = 'slot'): { baseline: Outcome; options: Outcome[] } {
+export function compare(attacker: Attacker, target: Target, candidates: Purchase[], rules: Rules, mode: GoldMode = 'slot', nearby = 0): { baseline: Outcome; options: Outcome[] } {
   const evaluate = (purchase: Purchase | null, gold: { cost: number; topUpAd: number; goldSpent: number }, baseDps: number): Outcome => {
     const loadout = combine(purchase ? [...attacker.build, purchase] : attacker.build, attacker.ranged);
     const input = fightInput(attacker, loadout, target, rules);
@@ -96,7 +110,7 @@ export function compare(attacker: Attacker, target: Target, candidates: Purchase
       key: purchase?.key ?? 'none',
       name: purchase?.name ?? 'No purchase',
       ...gold,
-      conflict: purchase ? purchaseConflict(purchase, attacker.build) : null,
+      conflict: purchase ? cannotBuy(purchase, attacker.build, attacker.ranged) : null,
       totalAd: input.profile.ad,
       attackSpeed: input.attacksPerSecond,
       attackSpeedCapped: input.attacksPerSecond >= rules.attackSpeedCap,
@@ -105,8 +119,11 @@ export function compare(attacker: Attacker, target: Target, candidates: Purchase
       effectiveArmor: input.effectiveArmor,
       damageReduction: 1 - input.profile.armorMultiplier,
       giantSlayerBonus: input.profile.bonusDamage,
-      hitAt: SHARES.map((share) => ({ share, damage: hitDamage(input.profile, target.maxHealth * share) })),
+      firstHit: hitDamage(input.profile, target.maxHealth, nthAttackDamage(input.nthAttacks, 1, 1), trueHitDamage(input.trueHit, target.maxHealth, 1)),
+      nthHit: input.nthAttacks.length ? { every: input.nthAttacks[0].every, damage: input.nthAttacks.reduce((sum, x) => sum + x.damage, 0) * input.profile.armorMultiplier } : null,
+      hitAt: SHARES.map((share) => ({ share, damage: hitDamage(input.profile, target.maxHealth * share, nthAttackDamage(input.nthAttacks, share), trueHitDamage(input.trueHit, target.maxHealth)) })),
       fight: result,
+      group: nearby > 0 ? fightGroup(input, nearby + 1) : null,
       input,
       dpsGain: purchase ? gain : 0,
       dpsGainPerThousandGold: purchase && gold.goldSpent > 0 ? (gain / gold.goldSpent) * 1000 : 0,

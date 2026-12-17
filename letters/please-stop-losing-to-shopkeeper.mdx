@@ -1,0 +1,178 @@
+export const meta = {
+  title: 'Please Stop Losing to Shopkeeper',
+  summary: 'Percentage penetration, current health, and the sixth opponent.',
+  date: '2026-12-17',
+  patch: '16.24',
+  mode: 'mayhem',
+};
+
+You are playing against five fucking people.
+
+The little fuckass dude next to your fountain is NOT one of them.
+
+And yet, somehow, he is fucking winning?????????
+
+This is a letter about two items. One is a bow called Lord Dominik’s Regards. One is a sword called Blade of the Ruined King. You keep buying the sword. I would like to talk about the bow.
+
+You will have objections. I have heard them. I brought a fucking calculator.
+
+<YouAre />
+
+## “They have no tanks.”
+
+You have correctly identified that the enemy Lux is not Malphite.
+
+Unfortunately, if you bothered to fucking read since season fucking 6, Lux has armor.
+
+She did not buy it. The fucking clowns over at <Riot /> gave it to her for breathing oxygen. She starts with <Fact name="luxLevel1" />. At level 18 she has <Fact name="luxLevel18" />.
+
+The bow ignores <Fact name="ldrPen" /> of it.
+
+<NaturalArmor />
+
+That bonus multiplies every physical hit you already have. The more damage you own, the more it is worth. You have spent the whole game collecting damage.
+
+“But that is only one line of the tooltip.” Correct. So here is the whole item, against a Lux who bought health and no armor.
+
+<SquishyFight />
+
+Now slide her health to zero. Against a Lux who bought nothing at all, Kraken Slayer finishes a moment sooner. I could have hidden that. I put a slider on it.
+
+<Note title="What “ignored” means here">
+
+Percentage penetration applies to all of the target’s armor, including what comes from levels. It multiplies, so it can never take armor below zero. An armor of 100 halves physical damage. The multiplier is 100 ÷ (100 + armor).
+
+The first experiment shows penetration alone. The second counts everything on the item: attack damage, crit, and Giant Slayer, which adds damage against health that was bought.
+
+</Note>
+
+## “It’s percentage health damage.”
+
+It is.
+
+There is, however, a word immediately before “health.”
+
+*Current.*
+
+Not maximum. Current.
+
+Each bite makes the next bite smaller. The sword is at its best against somebody who is perfectly fine.
+
+<CurrentHealth />
+
+Yes, the sword starts ahead. Damage at the start of a fight is real damage, and sometimes it is the damage you need. This graph does not prove the sword is bad. It proves that you were quoting the left edge of it.
+
+The bow does not care how much health they have left. Neither should you. They are supposed to have none.
+
+<Note title="What this graph leaves out">
+
+It compares one passive with one stat, on an average attack from your current build. The other stats on both items are missing on purpose. The sword’s attack damage keeps working at any health, so its total damage never falls to zero. Full fights come later in this letter.
+
+Older guides mention a minimum damage for this passive. The current game files and the League wiki list none for patch <Fact name="patch" />, so there is none here. There is a cap against minions and monsters. Lux is neither.
+
+</Note>
+
+## “Are you melee?”
+
+That one was mine.
+
+No? Then I have some unfortunate news about the sword you just purchased.
+
+Melee champions get <Fact name="botrkMelee" />. You get <Fact name="botrkRanged" />.
+
+You paid the same amount of gold. You occupied the same inventory slot.
+
+**There is no ranged discount at the shop.**
+
+<RangedPenalty />
+
+To be fair to the sword: that is <Fact name="rangedPenalty" /> off the passive, not off the item. The attack damage, attack speed and life steal arrive in full. You are only being overcharged for the part you bought it for.
+
+## “But I attack really fast.”
+
+Excellent. Have you considered dealing more damage with those attacks?
+
+Let us be scientific. Two builds. Same attack speed. You hold the dial.
+
+<SameSpeed />
+
+Notice how both numbers went up.
+
+Fucking. Remarkable.
+
+Attack speed is not a reason to buy the sword. It is a reason to buy *anything*. It multiplies whatever you brought.
+
+“But the sword *gives* attack speed.” It does. That is a real argument, and I am proud of you. Here it is, with nothing held equal.
+
+<RealPurchase />
+
+<Note title="When attack speed and the sword really do belong together">
+
+Some champions and items apply on-hit effects more than once per attack. Each extra application is another bite of current health, and there the sword gains something that ordinary attack speed does not give it. Those champions are either unavailable here or marked as partly simulated.
+
+The first experiment only fixes the speed. It says nothing about who kills first. The second runs the whole fight, with each build’s own speed, the attack speed cap and Yun Tal’s Flurry.
+
+</Note>
+
+## “But they have a lot of health.”
+
+They certainly do.
+
+Unfortunately, they have also purchased armor. The sword’s passive is physical damage. Putting a fucking percentage sign in the tooltip does not exempt it from this arrangement.
+
+<HighHealth />
+
+Take his armor away and the sword gets better. Pile it on and the bow gets better. These are different problems. Please check which one is standing in front of you.
+
+You can also simply keep adding health. The sword does win eventually. With Yun Tal and IE on Tristana, that happens when he has bought about 8,000 of it, at which point he is less a champion than a location.
+
+And look at the pairs. The sword’s bite goes through armor, so the bow makes the sword better too. They were never enemies. I only ask that you buy them in an order.
+
+## “The game recommended it.”
+
+It did. It has also never met the five people you are playing against.
+
+“It has a higher win rate.” Higher than what? Finished items are finished by people who had the gold to finish them. Long games, short games, winning games, champions who wanted it anyway: they all go into the same number.
+
+A win rate is worth looking at. A completed-item win rate is not a controlled experiment.
+
+You have been playing with one for the last five minutes.
+
+## “So the sword is always bad.”
+
+I did not say that. I checked.
+
+<Scoreboard />
+
+Look at the column where you own nothing. That is the sword’s column. With no damage to multiply, a multiplier is a very expensive ornament. Then look at what happens as you buy things.
+
+Buy the sword when:
+
+- they have many MANY thousands of extra health and VERY little armor to go with it, somehow
+- your champion applies on-hit effects more than once
+- you have clicked tickle monster
+- you are kogmaw
+
+If one of these is you, then you have a reason. I only ever wanted you to have a reason.
+
+## You do not have to believe me
+
+Arithmetic does not require your trust.
+
+Change the champion. Change the armor. Change the health. [Open the comparator](./) and find a situation where I am wrong.
+
+There are several. That is the point.
+
+You already have five opponents.
+
+Please stop making it six.
+
+<Note title="How the numbers are made">
+
+Every experiment runs on the same engine as the [comparator](./), on patch <Fact name="patch" /> with ARAM: Mayhem’s item values. Links under the experiments open the same fight there. Its “Data and method” section lists the sources, and <Source>the source code</Source> is open.
+
+Attacks only. Crits are averaged, so a kill time here is not the true average over lucky and unlucky fights. The first attack lands at 0 seconds. Enemies stand still, which is generous of them.
+
+Not counted: abilities other than Vayne’s W, most champion passives, runes, augments, healing, shields and movement. Regular ARAM gives BotRK different numbers and is not what this letter is about. Enemy health and armor from items are round examples.
+
+</Note>
